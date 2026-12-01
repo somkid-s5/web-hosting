@@ -1,8 +1,8 @@
-<?php
-    $servername = "localhost";
-    $username = "admin";
-    $password = "admin";
-    $dbname = "jeedhost";
+﻿<?php
+    $servername = getenv("DB_HOST") ?: "localhost";
+    $username = getenv("DB_USER") ?: "root";
+    $password = getenv("DB_PASSWORD") ?: "";
+    $dbname = getenv("DB_NAME") ?: "jeedhost";
 
     try {
         $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);

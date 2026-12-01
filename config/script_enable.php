@@ -1,5 +1,5 @@
-<?php
-// เชื่อมต่อฐานข้อมูล
+﻿<?php
+// เน€เธเธทเนเธญเธกเธ•เนเธญเธเธฒเธเธเนเธญเธกเธนเธฅ
 require_once 'connectdb.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
@@ -35,7 +35,7 @@ if (isset($_POST['domain'])) {
     curl_exec($curl);
     curl_close($curl);
 
-    // ส่งอีเมลแจ้งเตือน
+    // เธชเนเธเธญเธตเน€เธกเธฅเนเธเนเธเน€เธ•เธทเธญเธ
     require_once "PHPMailer.php";
     require_once "SMTP.php";
     require_once "Exception.php";
@@ -46,22 +46,22 @@ if (isset($_POST['domain'])) {
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'somkid.ubuhosting@gmail.com';
-        $mail->Password   = 'cdvdedipbphqzhtf';
+        $mail->Username   = (getenv('SMTP_USERNAME') ?: 'your-email@example.com');
+        $mail->Password   = (getenv('SMTP_PASSWORD') ?: '');
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
 
-        $mail->setFrom('somkid.ubuhosting@gmail.com', 'jeedhosting');
+        $mail->setFrom((getenv('SMTP_USERNAME') ?: 'your-email@example.com'), 'jeedhosting');
         $mail->addAddress($email);
 
         $mail->isHTML(true);
         $mail->Subject = 'Your host has been enabled';
-        $mail->Body = "โฮสของคุณได้รับการเปิดใช้งานแล้ว <br> Domain: $domain";
+        $mail->Body = "เนเธฎเธชเธเธญเธเธเธธเธ“เนเธ”เนเธฃเธฑเธเธเธฒเธฃเน€เธเธดเธ”เนเธเนเธเธฒเธเนเธฅเนเธง <br> Domain: $domain";
 
         $mail->send();
-        // เพิ่มการบันทึกหรือแจ้งเตือนเมื่อส่งอีเมลสำเร็จ
+        // เน€เธเธดเนเธกเธเธฒเธฃเธเธฑเธเธ—เธถเธเธซเธฃเธทเธญเนเธเนเธเน€เธ•เธทเธญเธเน€เธกเธทเนเธญเธชเนเธเธญเธตเน€เธกเธฅเธชเธณเน€เธฃเนเธ
     } catch (Exception $e) {
-        // แสดงข้อความผิดพลาดหรือเพิ่มการบันทึกหรือแจ้งเตือนข้อผิดพลาด
+        // เนเธชเธ”เธเธเนเธญเธเธงเธฒเธกเธเธดเธ”เธเธฅเธฒเธ”เธซเธฃเธทเธญเน€เธเธดเนเธกเธเธฒเธฃเธเธฑเธเธ—เธถเธเธซเธฃเธทเธญเนเธเนเธเน€เธ•เธทเธญเธเธเนเธญเธเธดเธ”เธเธฅเธฒเธ”
         error_log("Email could not be sent. Mailer Error: {$mail->ErrorInfo}");
     }
 

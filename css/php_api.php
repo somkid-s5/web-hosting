@@ -1,9 +1,9 @@
 <?php
 function get_domain_list()
 {
-    $virtualminUrl  = "http://192.168.111.100:443/virtual-server/remote.cgi";
-    $virtualminUser  = "admin123";
-    $virtualminPass  = "admin123";
+    $virtualminUrl  = getenv("VIRTUALMIN_URL") ?: "https://virtualmin.example.local:10000/virtual-server/remote.cgi";
+    $virtualminUser = getenv("VIRTUALMIN_USER") ?: "admin";
+    $virtualminPass = getenv("VIRTUALMIN_PASS") ?: "";
     
     // Set up cURL session
     $ch = curl_init();

@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start();
 
 use PHPMailer\PHPMailer\PHPMailer;
@@ -18,25 +18,25 @@ function sendMail($domain,$username,$password,$plan,$due_date,$email)
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'somkid.ubuhosting@gmail.com';
-        $mail->Password   = 'cdvdedipbphqzhtf';
+        $mail->Username   = (getenv('SMTP_USERNAME') ?: 'your-email@example.com');
+        $mail->Password   = (getenv('SMTP_PASSWORD') ?: '');
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
 
-        $mail->setFrom('somkid.ubuhosting@gmail.com', 'jeedhosting');
+        $mail->setFrom((getenv('SMTP_USERNAME') ?: 'your-email@example.com'), 'jeedhosting');
         $mail->addAddress($email);
 
         $mail->isHTML(true);
         $mail->Subject = 'success';
-        $mail->Body = "<h1>ยินดีต้อนรับสู่บริการ Web Hosting ของเรา!</h1>
-            <p>เราได้สร้างพื้นที่เว็บไซต์และฐานข้อมูลสำหรับคุณแล้ว</p>
-            <p>โดเมน: $domain</p>
-            <p>ชื่อผู้ใช้: $username</p>
-            <p>รหัสผ่าน: $password</p>
-            <p>แพลน: $plan</p>
-            <p>วันหมดอายุ: $due_date</p>
-            <p>คุณสามารถเข้าถึงบริการของคุณผ่านแผงควบคุมของเราที่ <a href='http://$domain:444'>http://$domain:444</a></p>
-            <p>ขอขอบคุณอีกครั้งที่เลือกใช้บริการ Web hosting กับเรา และเราหวังว่าคุณจะมีประสบการณ์ที่ยอดเยี่ยมในการใช้บริการของเรา!</p>";
+        $mail->Body = "<h1>เธขเธดเธเธ”เธตเธ•เนเธญเธเธฃเธฑเธเธชเธนเนเธเธฃเธดเธเธฒเธฃ Web Hosting เธเธญเธเน€เธฃเธฒ!</h1>
+            <p>เน€เธฃเธฒเนเธ”เนเธชเธฃเนเธฒเธเธเธทเนเธเธ—เธตเนเน€เธงเนเธเนเธเธ•เนเนเธฅเธฐเธเธฒเธเธเนเธญเธกเธนเธฅเธชเธณเธซเธฃเธฑเธเธเธธเธ“เนเธฅเนเธง</p>
+            <p>เนเธ”เน€เธกเธ: $domain</p>
+            <p>เธเธทเนเธญเธเธนเนเนเธเน: $username</p>
+            <p>เธฃเธซเธฑเธชเธเนเธฒเธ: $password</p>
+            <p>เนเธเธฅเธ: $plan</p>
+            <p>เธงเธฑเธเธซเธกเธ”เธญเธฒเธขเธธ: $due_date</p>
+            <p>เธเธธเธ“เธชเธฒเธกเธฒเธฃเธ–เน€เธเนเธฒเธ–เธถเธเธเธฃเธดเธเธฒเธฃเธเธญเธเธเธธเธ“เธเนเธฒเธเนเธเธเธเธงเธเธเธธเธกเธเธญเธเน€เธฃเธฒเธ—เธตเน <a href='http://$domain:444'>http://$domain:444</a></p>
+            <p>เธเธญเธเธญเธเธเธธเธ“เธญเธตเธเธเธฃเธฑเนเธเธ—เธตเนเน€เธฅเธทเธญเธเนเธเนเธเธฃเธดเธเธฒเธฃ Web hosting เธเธฑเธเน€เธฃเธฒ เนเธฅเธฐเน€เธฃเธฒเธซเธงเธฑเธเธงเนเธฒเธเธธเธ“เธเธฐเธกเธตเธเธฃเธฐเธชเธเธเธฒเธฃเธ“เนเธ—เธตเนเธขเธญเธ”เน€เธขเธตเนเธขเธกเนเธเธเธฒเธฃเนเธเนเธเธฃเธดเธเธฒเธฃเธเธญเธเน€เธฃเธฒ!</p>";
         $mail->AltBody = 'This is the body in plain text for non-HTML mail clients';
         $mail->send();
         return true;
@@ -132,7 +132,7 @@ if (isset($_POST['crateVS'])) {
     $sql->bindParam(":due_date", $due_date);
     try {
         $sql->execute();
-        $_SESSION['success'] = "สร้างโดเมนเรียบร้อยแล้ว!";
+        $_SESSION['success'] = "เธชเธฃเนเธฒเธเนเธ”เน€เธกเธเน€เธฃเธตเธขเธเธฃเนเธญเธขเนเธฅเนเธง!";
         sendMail($domain,$uname,$pword,$plan,$due_date, $email);
         header("location: ../page/admin_page/manage_vs.php");
     } catch (PDOException $e) {

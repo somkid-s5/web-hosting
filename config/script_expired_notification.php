@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 use PHPMailer\PHPMailer\SMTP;
@@ -12,7 +12,7 @@ $stmt = $conn->prepare($sql);
 $stmt->execute();
 $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// ส่ง email เงื่อนไข คือ ถ้ามีข้อมูลโดเมนที่ใกล้หมดอายุ ก่อน 10 นาที ให้ส่ง email ไปยังผู้ใช้งาน 
+// เธชเนเธ email เน€เธเธทเนเธญเธเนเธ เธเธทเธญ เธ–เนเธฒเธกเธตเธเนเธญเธกเธนเธฅเนเธ”เน€เธกเธเธ—เธตเนเนเธเธฅเนเธซเธกเธ”เธญเธฒเธขเธธ เธเนเธญเธ 10 เธเธฒเธ—เธต เนเธซเนเธชเนเธ email เนเธเธขเธฑเธเธเธนเนเนเธเนเธเธฒเธ 
 if ($result) {
     foreach ($result as $row) {
         $email = $row['email'];
@@ -32,23 +32,23 @@ if ($result) {
                 $mail->isSMTP();
                 $mail->Host       = 'smtp.gmail.com';
                 $mail->SMTPAuth   = true;
-                $mail->Username   = 'somkid.ubuhosting@gmail.com';
-                $mail->Password   = 'cdvdedipbphqzhtf';
+                $mail->Username   = (getenv('SMTP_USERNAME') ?: 'your-email@example.com');
+                $mail->Password   = (getenv('SMTP_PASSWORD') ?: '');
                 $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
                 $mail->Port       = 587;
 
-                $mail->setFrom('somkid.ubuhosting@gmail.com', 'jeedhosting');
+                $mail->setFrom((getenv('SMTP_USERNAME') ?: 'your-email@example.com'), 'jeedhosting');
                 $mail->addAddress($email);
 
                 $mail->isHTML(true);
                 $mail->Subject = 'Your domain is about to expire';
-                $mail->Body = "โดเมนของคุณกำลังจะหมดอายุในเร็วนี้ๆ . <br> Domain: $domain <br> วันหมดอายุ: $due_date" ;
+                $mail->Body = "เนเธ”เน€เธกเธเธเธญเธเธเธธเธ“เธเธณเธฅเธฑเธเธเธฐเธซเธกเธ”เธญเธฒเธขเธธเนเธเน€เธฃเนเธงเธเธตเนเน . <br> Domain: $domain <br> เธงเธฑเธเธซเธกเธ”เธญเธฒเธขเธธ: $due_date" ;
 
                 $mail->send();
                 echo 'Message has been sent';
-                // เพิ่มการบันทึกหรือแจ้งเตือนเมื่อส่งอีเมลสำเร็จ
+                // เน€เธเธดเนเธกเธเธฒเธฃเธเธฑเธเธ—เธถเธเธซเธฃเธทเธญเนเธเนเธเน€เธ•เธทเธญเธเน€เธกเธทเนเธญเธชเนเธเธญเธตเน€เธกเธฅเธชเธณเน€เธฃเนเธ
             } catch (Exception $e) {
-                // แสดงข้อความผิดพลาดหรือเพิ่มการบันทึกหรือแจ้งเตือนข้อผิดพลาด
+                // เนเธชเธ”เธเธเนเธญเธเธงเธฒเธกเธเธดเธ”เธเธฅเธฒเธ”เธซเธฃเธทเธญเน€เธเธดเนเธกเธเธฒเธฃเธเธฑเธเธ—เธถเธเธซเธฃเธทเธญเนเธเนเธเน€เธ•เธทเธญเธเธเนเธญเธเธดเธ”เธเธฅเธฒเธ”
                 error_log("Email could not be sent. Mailer Error: {$mail->ErrorInfo}");
             }
         }

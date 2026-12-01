@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 session_start();
 require_once "connectdb.php";
@@ -20,12 +20,12 @@ function sendMail($name,$email, $activation_code)
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'somkid.ubuhosting@gmail.com';
-        $mail->Password   = 'cdvdedipbphqzhtf';
+        $mail->Username   = (getenv('SMTP_USERNAME') ?: 'your-email@example.com');
+        $mail->Password   = (getenv('SMTP_PASSWORD') ?: '');
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
 
-        $mail->setFrom('somkid.ubuhosting@gmail.com', 'jeedhosting');
+        $mail->setFrom((getenv('SMTP_USERNAME') ?: 'your-email@example.com'), 'jeedhosting');
         $mail->addAddress($email);
 
         $mail->isHTML(true);
@@ -123,7 +123,7 @@ if (isset($_POST['signup'])) {
     $activation_code = bin2hex(random_bytes(16)); // Use random_bytes for secure activation code
 
     if ($password != $c_password) {
-        $_SESSION['warning'] = 'รหัสผ่านไม่ตรงกัน';
+        $_SESSION['warning'] = 'เธฃเธซเธฑเธชเธเนเธฒเธเนเธกเนเธ•เธฃเธเธเธฑเธ';
         $_SESSION['name'] = $name;
         $_SESSION['email'] = $email;
         header("location: ../page/register_page.php");
@@ -135,7 +135,7 @@ if (isset($_POST['signup'])) {
             $row = $check_email->fetch(PDO::FETCH_ASSOC);
     
             if ($row['email'] == $email) {
-                $_SESSION['warning'] = "มีอีเมลนี้อยู่ในระบบแล้ว";
+                $_SESSION['warning'] = "เธกเธตเธญเธตเน€เธกเธฅเธเธตเนเธญเธขเธนเนเนเธเธฃเธฐเธเธเนเธฅเนเธง";
                 header("location: ../page/register_page.php");
             } else if (!isset($_SESSION['error'])) {
                 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
@@ -147,12 +147,12 @@ if (isset($_POST['signup'])) {
                 $stmt->bindParam(":activation_code", $activation_code);
                 $stmt->execute();
                 sendMail($name,$email, $activation_code);
-                $_SESSION['success'] = "สมัครสมาชิกเรียบร้อยแล้ว!";
+                $_SESSION['success'] = "เธชเธกเธฑเธเธฃเธชเธกเธฒเธเธดเธเน€เธฃเธตเธขเธเธฃเนเธญเธขเนเธฅเนเธง!";
                 header("location: ../page/register_page.php");
             } else {
-                $_SESSION['error'] = "มีบางอย่างผิดพลาด";
+                $_SESSION['error'] = "เธกเธตเธเธฒเธเธญเธขเนเธฒเธเธเธดเธ”เธเธฅเธฒเธ”";
                 header("location: ../page/register_page.php");
-                echo 'ไม่รู้จัก';
+                echo 'เนเธกเนเธฃเธนเนเธเธฑเธ';
             }
         } catch (PDOException $e) {
             echo $e->getMessage();

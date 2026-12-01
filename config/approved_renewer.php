@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start();
 require_once 'connectdb.php';
 
@@ -19,12 +19,12 @@ function sendMail($email)
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'somkid.ubuhosting@gmail.com';
-        $mail->Password   = 'cdvdedipbphqzhtf';
+        $mail->Username   = (getenv('SMTP_USERNAME') ?: 'your-email@example.com');
+        $mail->Password   = (getenv('SMTP_PASSWORD') ?: '');
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
 
-        $mail->setFrom('somkid.ubuhosting@gmail.com', 'jeedhosting');
+        $mail->setFrom((getenv('SMTP_USERNAME') ?: 'your-email@example.com'), 'jeedhosting');
         $mail->addAddress($email);
 
         $mail->isHTML(true);

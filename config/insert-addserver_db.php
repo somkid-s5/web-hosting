@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 session_start();
 require_once "connectdb.php";
@@ -23,13 +23,13 @@ function sendMail()
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'somkid.ubuhosting@gmail.com';
-        $mail->Password   = 'cdvdedipbphqzhtf';
+        $mail->Username   = (getenv('SMTP_USERNAME') ?: 'your-email@example.com');
+        $mail->Password   = (getenv('SMTP_PASSWORD') ?: '');
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
 
-        $mail->setFrom('somkid.ubuhosting@gmail.com', 'jeedhosting');
-        $mail->addAddress('somkid.ubuhosting@gmail.com');
+        $mail->setFrom((getenv('SMTP_USERNAME') ?: 'your-email@example.com'), 'jeedhosting');
+        $mail->addAddress((getenv('SMTP_USERNAME') ?: 'your-email@example.com'));
 
         $mail->isHTML(true);
         $mail->Subject = 'User Request';
@@ -44,7 +44,7 @@ function sendMail()
 
 
 if (isset($_POST['submitaddserver'])) {
-    // ตรวจสอบ Option ที่ผู้ใช้เลือก
+    // เธ•เธฃเธงเธเธชเธญเธ Option เธ—เธตเนเธเธนเนเนเธเนเน€เธฅเธทเธญเธ
     $option = $_POST['inlineRadioOptions'];
 
     $username = $_POST['username'];
@@ -54,11 +54,11 @@ if (isset($_POST['submitaddserver'])) {
     $about = $_POST['about'];
 
     if ($option === '1') {
-        // ผู้ใช้เลือกใช้ Domain ของเรา
+        // เธเธนเนเนเธเนเน€เธฅเธทเธญเธเนเธเน Domain เธเธญเธเน€เธฃเธฒ
         $domain = $_POST['subdomain'] . ".jeedhost.com";
     } elseif ($option === '2') {
-        // ผู้ใช้เลือกมี Domain อยู่แล้ว
-        $domain = $_POST['domain_name']; // ใช้ Domain ที่ผู้ใช้กรอก
+        // เธเธนเนเนเธเนเน€เธฅเธทเธญเธเธกเธต Domain เธญเธขเธนเนเนเธฅเนเธง
+        $domain = $_POST['domain_name']; // เนเธเน Domain เธ—เธตเนเธเธนเนเนเธเนเธเธฃเธญเธ
     }
     try {
         $check_domain = $conn->prepare("SELECT domain,username FROM service_request  WHERE domain = :domain or username = :username");
@@ -68,10 +68,10 @@ if (isset($_POST['submitaddserver'])) {
         $row_request = $check_domain->fetch(PDO::FETCH_ASSOC);
 
         if ($row_request && $row_request['domain'] == $domain) {
-            $_SESSION['warning'] = "มีdomainนี้อยู่ในระบบแล้ว";
+            $_SESSION['warning'] = "เธกเธตdomainเธเธตเนเธญเธขเธนเนเนเธเธฃเธฐเธเธเนเธฅเนเธง";
             header("location: ../page/user_page.php");
         } else if ($row_request && $row_request['username'] == $username) {
-            $_SESSION['warning'] = "มีusernameนี้อยู่ในระบบแล้ว";
+            $_SESSION['warning'] = "เธกเธตusernameเธเธตเนเธญเธขเธนเนเนเธเธฃเธฐเธเธเนเธฅเนเธง";
             header("location: ../page/user_page.php");
         } else if (!isset($_SESSION['error'])) {
             $date = date("Y-m-d H:i:s");
@@ -89,10 +89,10 @@ if (isset($_POST['submitaddserver'])) {
             $sql->bindParam(":request_date", $date);
             $sql->execute();
             sendMail();
-            $_SESSION['success'] = "ร้องขอเรียบร้อยแล้ว! รอดำเนินการ";
+            $_SESSION['success'] = "เธฃเนเธญเธเธเธญเน€เธฃเธตเธขเธเธฃเนเธญเธขเนเธฅเนเธง! เธฃเธญเธ”เธณเน€เธเธดเธเธเธฒเธฃ";
             header("location: ../page/user_page.php");
         } else {
-            $_SESSION['error'] = "มีบางอย่างผิดพลาด";
+            $_SESSION['error'] = "เธกเธตเธเธฒเธเธญเธขเนเธฒเธเธเธดเธ”เธเธฅเธฒเธ”";
             header("location: ../page/user_page.php");
         }
     } catch (PDOException $e) {

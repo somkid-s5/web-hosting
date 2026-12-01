@@ -1,18 +1,18 @@
-<?php
-// เชื่อมต่อฐานข้อมูล
+﻿<?php
+// เน€เธเธทเนเธญเธกเธ•เนเธญเธเธฒเธเธเนเธญเธกเธนเธฅ
 require_once 'connectdb.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
-// คำสั่ง SQL PDO สำหรับดึงข้อมูลที่ครบกำหนด
+// เธเธณเธชเธฑเนเธ SQL PDO เธชเธณเธซเธฃเธฑเธเธ”เธถเธเธเนเธญเธกเธนเธฅเธ—เธตเนเธเธฃเธเธเธณเธซเธเธ”
 $sql = "SELECT users.email, service_request.domain FROM service_request LEFT JOIN users ON service_request.user_id = users.user_id WHERE status = 'Approved' AND DATE(due_date) = CURDATE()";
 $stmt = $conn->prepare($sql);
 $stmt->execute();
 $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// ถ้ามีข้อมูล ใส่โค้ดที่ใช้ Virtualmin API เพื่อปิด Virtual Server
+// เธ–เนเธฒเธกเธตเธเนเธญเธกเธนเธฅ เนเธชเนเนเธเนเธ”เธ—เธตเนเนเธเน Virtualmin API เน€เธเธทเนเธญเธเธดเธ” Virtual Server
 if ($result) {
     foreach ($result as $row) {
         $domain = $row['domain'];
@@ -37,13 +37,13 @@ if ($result) {
         curl_exec($curl);
         curl_close($curl);
 
-        // อัปเดตสถานะในฐานข้อมูลเป็น 'Pending'
+        // เธญเธฑเธเน€เธ”เธ•เธชเธ–เธฒเธเธฐเนเธเธเธฒเธเธเนเธญเธกเธนเธฅเน€เธเนเธ 'Pending'
         $sql = "UPDATE service_request SET status = 'Disable' WHERE domain = :domain";
         $stmt = $conn->prepare($sql);
         $stmt->bindParam(':domain', $domain);
         $stmt->execute();
 
-        // ส่งอีเมลแจ้งเตือน
+        // เธชเนเธเธญเธตเน€เธกเธฅเนเธเนเธเน€เธ•เธทเธญเธ
         require_once "PHPMailer.php";
         require_once "SMTP.php";
         require_once "Exception.php";
@@ -55,12 +55,12 @@ if ($result) {
             $mail->isSMTP();
             $mail->Host       = 'smtp.gmail.com';
             $mail->SMTPAuth   = true;
-            $mail->Username   = 'somkid.ubuhosting@gmail.com';
-            $mail->Password   = 'cdvdedipbphqzhtf';
+            $mail->Username   = (getenv('SMTP_USERNAME') ?: 'your-email@example.com');
+            $mail->Password   = (getenv('SMTP_PASSWORD') ?: '');
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             $mail->Port       = 587;
 
-            $mail->setFrom('somkid.ubuhosting@gmail.com', 'jeedhosting');
+            $mail->setFrom((getenv('SMTP_USERNAME') ?: 'your-email@example.com'), 'jeedhosting');
             $mail->addAddress($email);
 
             $mail->isHTML(true);
@@ -68,9 +68,9 @@ if ($result) {
             $mail->Body = "Your host has been disabled. <br> Domain: $domain";
 
             $mail->send();
-            // เพิ่มการบันทึกหรือแจ้งเตือนเมื่อส่งอีเมลสำเร็จ
+            // เน€เธเธดเนเธกเธเธฒเธฃเธเธฑเธเธ—เธถเธเธซเธฃเธทเธญเนเธเนเธเน€เธ•เธทเธญเธเน€เธกเธทเนเธญเธชเนเธเธญเธตเน€เธกเธฅเธชเธณเน€เธฃเนเธ
         } catch (Exception $e) {
-            // แสดงข้อความผิดพลาดหรือเพิ่มการบันทึกหรือแจ้งเตือนข้อผิดพลาด
+            // เนเธชเธ”เธเธเนเธญเธเธงเธฒเธกเธเธดเธ”เธเธฅเธฒเธ”เธซเธฃเธทเธญเน€เธเธดเนเธกเธเธฒเธฃเธเธฑเธเธ—เธถเธเธซเธฃเธทเธญเนเธเนเธเน€เธ•เธทเธญเธเธเนเธญเธเธดเธ”เธเธฅเธฒเธ”
             error_log("Email could not be sent. Mailer Error: {$mail->ErrorInfo}");
         }
     }

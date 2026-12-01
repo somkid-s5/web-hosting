@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start();
 require_once 'connectdb.php';
 
@@ -19,13 +19,13 @@ function sendMail()
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'somkid.ubuhosting@gmail.com';
-        $mail->Password   = 'cdvdedipbphqzhtf';
+        $mail->Username   = (getenv('SMTP_USERNAME') ?: 'your-email@example.com');
+        $mail->Password   = (getenv('SMTP_PASSWORD') ?: '');
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
 
-        $mail->setFrom('somkid.ubuhosting@gmail.com', 'jeedhosting');
-        $mail->addAddress("somkid.ubuhosting@gmail.com");
+        $mail->setFrom((getenv('SMTP_USERNAME') ?: 'your-email@example.com'), 'jeedhosting');
+        $mail->addAddress((getenv('SMTP_USERNAME') ?: 'your-email@example.com'));
         $mail->Subject = 'Reuse Host';
         $mail->Body = "User Request Reuse Host";
         $mail->send();
@@ -39,13 +39,13 @@ if (isset($_POST['reuse'])) {
     $domain = $_POST['domain'];
     $status = 'Reuse';
     try {
-         // อัปเดตสถานะในฐานข้อมูลเป็น 'Reuse'
+         // เธญเธฑเธเน€เธ”เธ•เธชเธ–เธฒเธเธฐเนเธเธเธฒเธเธเนเธญเธกเธนเธฅเน€เธเนเธ 'Reuse'
         $stmt = $conn->prepare("UPDATE service_request SET status = :status WHERE domain = :domain");
         $stmt->bindParam(':status', $status);
         $stmt->bindParam(':domain', $domain);
         $stmt->execute();
         sendMail();
-        $_SESSION['success'] = 'ส่งคำขอเปิดใช้งานhostอีกครั้งเรียบร้อยแล้วรอการตรวจสอบ';
+        $_SESSION['success'] = 'เธชเนเธเธเธณเธเธญเน€เธเธดเธ”เนเธเนเธเธฒเธhostเธญเธตเธเธเธฃเธฑเนเธเน€เธฃเธตเธขเธเธฃเนเธญเธขเนเธฅเนเธงเธฃเธญเธเธฒเธฃเธ•เธฃเธงเธเธชเธญเธ';
         header('location: ../page/user_page.php');
        
     } catch (PDOException $e) {

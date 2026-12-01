@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 session_start();
 require_once 'connectdb.php';
 
@@ -19,13 +19,13 @@ function sendMail()
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'somkid.ubuhosting@gmail.com';
-        $mail->Password   = 'cdvdedipbphqzhtf';
+        $mail->Username   = (getenv('SMTP_USERNAME') ?: 'your-email@example.com');
+        $mail->Password   = (getenv('SMTP_PASSWORD') ?: '');
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
 
-        $mail->setFrom('somkid.ubuhosting@gmail.com', 'jeedhosting');
-        $mail->addAddress("somkid.ubuhosting@gmail.com");
+        $mail->setFrom((getenv('SMTP_USERNAME') ?: 'your-email@example.com'), 'jeedhosting');
+        $mail->addAddress((getenv('SMTP_USERNAME') ?: 'your-email@example.com'));
         $mail->Subject = 'Renewal';
         $mail->Body = "User Request Renewal";
         $mail->send();
@@ -48,7 +48,7 @@ if (isset($_POST['renewal'])) {
         $renewer_stmt->bindParam(":status", $status);
         $renewer_stmt->execute();
         sendMail();
-        $_SESSION['success'] = 'ส่งคำขอต่อบริการเรียบร้อยแล้วรอการตรวจสอบ';
+        $_SESSION['success'] = 'เธชเนเธเธเธณเธเธญเธ•เนเธญเธเธฃเธดเธเธฒเธฃเน€เธฃเธตเธขเธเธฃเนเธญเธขเนเธฅเนเธงเธฃเธญเธเธฒเธฃเธ•เธฃเธงเธเธชเธญเธ';
         header('location: ../page/user_page.php');
     } catch (PDOException $e) {
         echo "Error: " . $e->getMessage();
