@@ -1,7 +1,7 @@
-<?php
+﻿<?php
 $virtualminUrl  = "http://192.168.111.100:443/virtual-server/remote.cgi";
-$virtualminUser  = "admin123";
-$virtualminPass  = "admin123";
+$virtualminUser = getenv("VIRTUALMIN_USER") ?: "admin";
+$virtualminPass = getenv("VIRTUALMIN_PASS") ?: "";
 
 // Set up cURL session
 $ch = curl_init();

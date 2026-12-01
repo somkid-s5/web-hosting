@@ -105,7 +105,7 @@ if (isset($_POST['crateVS'])) {
         CURLOPT_CONNECTTIMEOUT => 5, 
         CURLOPT_TIMEOUT => 5, 
         CURLOPT_HTTPAUTH => CURLAUTH_BASIC,
-        CURLOPT_USERPWD => 'admin123:admin123', 
+        CURLOPT_USERPWD => (getenv("VIRTUALMIN_USER") ?: "admin") . ":" . (getenv("VIRTUALMIN_PASS") ?: ""), 
         CURLOPT_SSL_VERIFYHOST => false, // Set to true if you want to verify SSL host
         CURLOPT_SSL_VERIFYPEER => false, // Set to true if you want to verify the peer's SSL certificate
         CURLOPT_POST => true,

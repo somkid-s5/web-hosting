@@ -25,7 +25,7 @@ if (isset($_POST['domain'])) {
         CURLOPT_URL => $url,
         CURLOPT_RETURNTRANSFER => false,
         CURLOPT_HTTPAUTH => CURLAUTH_BASIC,
-        CURLOPT_USERPWD => 'admin123:admin123',
+        CURLOPT_USERPWD => (getenv("VIRTUALMIN_USER") ?: "admin") . ":" . (getenv("VIRTUALMIN_PASS") ?: ""),
         CURLOPT_SSL_VERIFYHOST => false,
         CURLOPT_SSL_VERIFYPEER => false,
         CURLOPT_POST => true,

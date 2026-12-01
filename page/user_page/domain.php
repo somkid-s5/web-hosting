@@ -1,12 +1,12 @@
-<?php
+﻿<?php
 
 // datadomain array 
 $age = array("user1.jeethost.com, user2.jeethost.com, user3.jeethost.com, user4.jeedhost.com, user5.jeedhost.com");
 
 function getDomain($domain) {
     $virtualminUrl  = "http://192.168.111.100:443/virtual-server/remote.cgi";
-    $virtualminUser  = "admin123";
-    $virtualminPass  = "admin123";
+    $virtualminUser = getenv("VIRTUALMIN_USER") ?: "admin";
+    $virtualminPass = getenv("VIRTUALMIN_PASS") ?: "";
 
     // Set up cURL session
     $ch = curl_init();

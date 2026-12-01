@@ -1,8 +1,8 @@
-<?php
+﻿<?php
 require_once 'connectdb.php';
 $virtualminUrl  = "http://localhost:444/virtual-server/remote.cgi";
-$virtualminUser  = "admin123";
-$virtualminPass  = "admin123";
+$virtualminUser = getenv("VIRTUALMIN_USER") ?: "admin";
+$virtualminPass = getenv("VIRTUALMIN_PASS") ?: "";
 
 // Set up cURL session
 $ch = curl_init();
@@ -61,16 +61,16 @@ $users = $stmp2->fetchAll(PDO::FETCH_ASSOC);
 
                         <?php
                         if (!$users) {
-                            echo "<p><td colspan='5' class='text-center'>คุณยังไม่มี Host ของคุณใช่ไหมกดที่ Add Host ได้เลย</td></p>";
+                            echo "<p><td colspan='5' class='text-center'>เธเธธเธ“เธขเธฑเธเนเธกเนเธกเธต Host เธเธญเธเธเธธเธ“เนเธเนเนเธซเธกเธเธ”เธ—เธตเน Add Host เนเธ”เนเน€เธฅเธข</td></p>";
                         } else {
                             foreach ($users as $user) {
-                                // เช็คสถานะใน $listdata และหา $user_quota_used
+                                // เน€เธเนเธเธชเธ–เธฒเธเธฐเนเธ $listdata เนเธฅเธฐเธซเธฒ $user_quota_used
                                 $user_quota_used = null;
                                 $user_server_quota = null;
                                 foreach ($data['data'] as $item) {
                                     if ($item['name'] === $user['domain'] && $user['status'] === 'Approve') {
-                                        // หากเจอข้อมูลใน $listdata และสถานะเป็น 'approve'
-                                        // กำหนดค่า $user_quota_used จากข้อมูลใน $listdata
+                                        // เธซเธฒเธเน€เธเธญเธเนเธญเธกเธนเธฅเนเธ $listdata เนเธฅเธฐเธชเธ–เธฒเธเธฐเน€เธเนเธ 'approve'
+                                        // เธเธณเธซเธเธ”เธเนเธฒ $user_quota_used เธเธฒเธเธเนเธญเธกเธนเธฅเนเธ $listdata
                                         $user_quota_used = $item['values']['server_quota_used'][0];
                                         $user_server_quota = $item['values']['server_quota'][0];
                                         break;

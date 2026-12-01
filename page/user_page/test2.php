@@ -1,7 +1,7 @@
-<?php
+﻿<?php
 $virtualminUrl  = "http://192.168.111.100:443/virtual-server/remote.cgi";
-$virtualminUser  = "admin123";
-$virtualminPass  = "admin123";
+$virtualminUser = getenv("VIRTUALMIN_USER") ?: "admin";
+$virtualminPass = getenv("VIRTUALMIN_PASS") ?: "";
 
 // Set up cURL session
 $ch = curl_init();
@@ -61,7 +61,7 @@ $user_id = 51;
             $users = $stmp2->fetchAll(PDO::FETCH_ASSOC);
 
             if (!$users) {
-                echo "<p><td colspan='5' class='text-center'>คุณยังไม่มี Host ของคุณใช่ไหม Click </td></p>";
+                echo "<p><td colspan='5' class='text-center'>เธเธธเธ“เธขเธฑเธเนเธกเนเธกเธต Host เธเธญเธเธเธธเธ“เนเธเนเนเธซเธก Click </td></p>";
             } else {
                 foreach ($users as $user) {
                     if (empty($user['due_date'])) {
@@ -71,12 +71,12 @@ $user_id = 51;
                         $formattedDate = date('d/m/Y', $timestamp);
                     }
 
-                    // เช็คสถานะใน $listdata และหา $user_quota_used
+                    // เน€เธเนเธเธชเธ–เธฒเธเธฐเนเธ $listdata เนเธฅเธฐเธซเธฒ $user_quota_used
                     $user_quota_used = null;
                     foreach ($listdata['data'] as $item) {
                         if ($item['name'] === $user['domain'] && $user['status'] === 'Approve') {
-                            // หากเจอข้อมูลใน $listdata และสถานะเป็น 'approve'
-                            // กำหนดค่า $user_quota_used จากข้อมูลใน $listdata
+                            // เธซเธฒเธเน€เธเธญเธเนเธญเธกเธนเธฅเนเธ $listdata เนเธฅเธฐเธชเธ–เธฒเธเธฐเน€เธเนเธ 'approve'
+                            // เธเธณเธซเธเธ”เธเนเธฒ $user_quota_used เธเธฒเธเธเนเธญเธกเธนเธฅเนเธ $listdata
                             $user_quota_used = $item['values']['server_quota_used'][0];
                             break;
                         }
