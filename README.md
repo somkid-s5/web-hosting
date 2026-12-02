@@ -4,7 +4,7 @@
 
 **University senior project · Shared hosting management**
 
-![Web Hosting Service System demo](demo.gif)
+![Web Hosting product cover](assets/readme/cover.svg)
 
 ![PHP](https://img.shields.io/badge/PHP-Backend-777bb4?logo=php)
 ![MySQL](https://img.shields.io/badge/MySQL-Database-4479a1?logo=mysql)
@@ -36,7 +36,9 @@ University senior project for managing shared web hosting accounts, user files, 
 
 ## Product preview
 
-The animated demo above shows the historical application. Explore the user and administrator workflows in the source; this is an academic project, not a managed hosting service.
+![Historical application walkthrough](demo.gif)
+
+The animated demo shows the historical application. Explore the user and administrator workflows in the source; this is an academic project, not a managed hosting service.
 
 ## Local development
 
