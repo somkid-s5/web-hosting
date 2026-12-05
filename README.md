@@ -14,7 +14,7 @@
 
 ## Overview
 
-University senior project for managing shared web hosting accounts, user files, domain provisioning, and renewal reminders — backed by PHP, MySQL, Apache, and Webmin/Virtualmin.
+A university capstone demonstrating shared hosting account administration, file handling, domain provisioning requests and renewal workflows. The current repository externalizes database, SMTP and Virtualmin credentials through environment configuration; it remains a historical academic project.
 
 ## Tech stack
 
@@ -47,3 +47,7 @@ The animated demo shows the historical application. Explore the user and adminis
 3. Serve the repository root with Apache + PHP 8+ (or `php -S localhost:8080`).
 
 Keep database, SMTP and Virtualmin credentials in environment variables; do not commit secrets or expose this historical application directly to the internet without a security review.
+
+## Verification
+
+Use an isolated PHP/MySQL development environment with synthetic accounts. Check registration, email configuration, hosting request and admin approval workflows. Actual Virtualmin provisioning requires a separately configured test server. Do not use real hosting credentials for demonstrations.
